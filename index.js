@@ -11,7 +11,6 @@ const db = require('./db')
 const BotMess = require('./bot_mess')
 
 bot.on('callback_query', async (msg) => {
-    console.log(msg)
     const b = new BotMess(msg.from.id, msg.message.chat.id, msg.from.username, await bot.getMe(), bot, db)
     b.hundler_call_back(msg.data, msg)
 })

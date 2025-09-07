@@ -81,6 +81,12 @@ class BotMess {
 
     callbacks = [
         {
+            trigger: 'undef',
+            async action(b) {
+                b.bot.sendMessage(b.chatId, 'Кнопка еще не работает, попробуй позже!')
+            }
+        },
+        {
             trigger: 'getparty_',
             async action(b, entity, data) {
                 b.reply_markup_inline_keyboard.inline_keyboard = [
@@ -134,7 +140,6 @@ class BotMess {
     }
 
     async hundler_call_back(msg, data) {
-        console.log(msg)
         let count = 0
         for(let i = 0; i < this.callbacks.length; i++) {
             let callback = this.callbacks[i]
@@ -144,6 +149,11 @@ class BotMess {
                 callback.action(this, msg.split('_')[1], data)
                 return
             }
+        }
+        if(!count) {
+            this.hundler_call_back('undef')
+            // this.logger(`Непонятный запрос ${msg}`)
+            // this.bot.sendMessage(this.chatId, 'Не могу ответить, выбери что тебе нужно и я обязательно помогу!')
         }
     }
 }
